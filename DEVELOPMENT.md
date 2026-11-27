@@ -39,10 +39,12 @@ TrayTune.exe --undock      :: снять встройку, оставить пл
 build-release-assets.cmd
 ```
 
-Кладёт промежуточные сборки в `dist-release/`, а готовые файлы копирует в
-`../TrayTune release/` (чистая папка для публикации: два exe, памятка, README и
-лицензия). В `dist-release/` остаются только три файла: `TrayTune-net10.exe` (framework-dependent,
-~25 МБ), `TrayTune-portable.exe` (self-contained, ~72 МБ) и
+Кладёт промежуточные сборки в `dist-release/`, а в `../TrayTune release/` собирает
+чистую папку для публикации: два exe, исходный код (`player/`, `spike/`),
+скриншоты только из README (`shots/docked.png`, `shots/settings.png`), `.github/`,
+скрипты сборки и документация. Мусор (`bin/`, `obj/`, логи, лишние скриншоты)
+туда не попадает. В `dist-release/` остаются только три файла: `TrayTune-net10.exe`
+(~25 МБ), `TrayTune-portable.exe` (self-contained, ~72 МБ) и
 `Troubleshooting.txt`. Если exe не перезаписывается — значит приложение
 запущено, закрой его.
 
