@@ -508,6 +508,24 @@ public partial class MainWindow : Window
         }
 
         var sources = new MenuItem { Header = Loc.Get("menu.sources") };
+
+        // Авто: виджет сам идёт за тем плеером, который сейчас играет.
+        var autoItem = new MenuItem
+        {
+            Header = Loc.Get("menu.sources_auto"),
+            IsCheckable = true,
+            IsChecked = string.IsNullOrEmpty(_media.SelectedAppId),
+        };
+        autoItem.Click += (_, _) =>
+        {
+            _media.Select("");
+            _settings.AppId = null;
+            SaveSettings();
+            Render();
+        };
+        sources.Items.Add(autoItem);
+        sources.Items.Add(new Separator());
+
         var sessions = _media.GetSessions();
         if (sessions.Count == 0)
         {

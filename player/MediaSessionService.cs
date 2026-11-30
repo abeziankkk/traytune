@@ -257,6 +257,23 @@ public sealed class MediaSessionService
         try
         {
             var s = _session;
+
+            // Авто-режим: источник не закреплён — идём за тем, что сейчас играет.
+            // Иначе виджет залипает на плеере, который был активен при запуске.
+            if (string.IsNullOrEmpty(SelectedAppId) && _manager is not null)
+            {
+                var playing = _manager.GetSessions()
+                    .FirstOrDefault(x => x.GetPlaybackInfo().PlaybackStatus ==
+                        GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing);
+
+                if (playing is not null && !ReferenceEquals(playing, s))
+                {
+                    Log.Write("source: auto → " + (playing.SourceAppUserModelId ?? ""));
+                    Attach(playing);
+                    s = _session;
+                }
+            }
+
             if (s is null)
             {
                 State.HasSession = false;

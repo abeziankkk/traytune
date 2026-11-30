@@ -76,6 +76,7 @@ internal static class Loc
         ["menu.dock"] = ("Встроить в панель задач", "Dock into the taskbar"),
         ["menu.exit"] = ("Выход", "Exit"),
         ["menu.sources"] = ("Источник", "Source"),
+        ["menu.sources_auto"] = ("Авто (что играет)", "Auto (whatever plays)"),
         ["menu.no_sources"] = ("ничего не играет", "nothing is playing"),
         ["menu.update"] = ("Доступна версия {0}", "Version {0} is available"),
 
